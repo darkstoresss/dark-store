@@ -1,5 +1,12 @@
 import {json,read,guard} from '../../../_lib/auth.js';
 
+export async function onRequestGet({request,env}) {
+  const denied = await guard(request,env);
+  if (denied) return denied;
+  const {results=[]} = await env.DB.prepare('SELECT * FROM products ORDER BY id DESC LIMIT 500').all();
+  return json(results);
+}
+
 export async function onRequestPost({request,env}) {
   const denied = await guard(request,env);
   if (denied) return denied;
