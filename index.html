@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK STORE | Gaming & Tech Store</title>
+<style>
+:root{--bg:#090a0d;--panel:#12141a;--panel2:#191c24;--red:#ed2638;--red2:#ff4655;--muted:#a4a8b3;--line:#292d37;--white:#f5f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:#090a0ded;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1.5px;direction:ltr}.logo span{color:var(--red)}
+.links{display:flex;gap:25px;color:#c6c8ce;font-size:14px}.actions{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--panel2);color:white;padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700}
+.btn.red{background:var(--red);border-color:var(--red)}.btn:hover{filter:brightness(1.12)}
+.hero{padding:64px 0 52px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.eyebrow{color:#ff6976;font-size:13px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.12;margin:14px 0}
+h1 b{color:var(--red)}.lead{color:var(--muted);font-size:17px;line-height:1.9;max-width:530px}
+.heroBtns{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.heroArt{min-height:330px;border:1px solid #3b2027;border-radius:24px;position:relative;overflow:hidden;background:radial-gradient(circle at 70% 45%,#63202b 0,#28151c 28%,#12141a 67%);display:flex;align-items:center;justify-content:center}
+.heroArt:before,.heroArt:after{content:"";position:absolute;border:1px solid #ff435533;border-radius:50%;width:300px;height:300px;transform:rotate(-25deg)}
+.heroArt:after{width:390px;height:390px}
+.device{font-size:105px;filter:drop-shadow(0 18px 25px #000);z-index:1;transform:rotate(-13deg)}
+.artTag{position:absolute;bottom:20px;left:20px;background:#0b0c10cc;border:1px solid #ffffff22;padding:10px 14px;border-radius:10px;font-size:12px;color:#ddd;z-index:2}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 58px}
+.trust div{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:14px;text-align:center}
+.trust strong{display:block;margin-bottom:6px}.trust small{color:var(--muted)}
+section{padding:24px 0 54px}.sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+.sectionHead h2{font-size:27px;margin:0}.sectionHead p{color:var(--muted);margin:7px 0 0;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{background:linear-gradient(145deg,#1a1d25,#101116);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:130px;transition:.2s}
+.cat:hover,.product:hover{border-color:#87313b;transform:translateY(-3px)}
+.cat .emoji{font-size:30px}.cat strong{display:block;margin-top:15px}.cat small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;margin:22px 0}
+.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);padding:13px 15px;border-radius:10px;color:white;font-size:14px}
+select{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:10px;color:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}
+.prodImg{height:160px;display:grid;place-items:center;background:radial-gradient(circle,#292d38,#15171d 70%);font-size:58px}
+.prodInfo{padding:15px}.tag{font-size:11px;color:#ff7b86;background:#4b1b23;padding:5px 8px;border-radius:6px;display:inline-block}
+.prodInfo h3{font-size:15px;margin:12px 0 7px}.prodInfo p{color:var(--muted);font-size:12px;min-height:30px;line-height:1.6}
+.price{font-weight:800;margin:13px 0;color:#fff}.add{width:100%;padding:10px;border:0;border-radius:9px;background:#2b171c;color:#ff7782;font-weight:800;cursor:pointer}
+.add:hover{background:var(--red);color:white}
+.cta{background:linear-gradient(110deg,#45151e,#17131a 70%);border:1px solid #71303b;border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{margin:0 0 8px}.cta p{color:#c3b7bb;margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cartCount{color:white;background:var(--red);border-radius:20px;padding:2px 7px;margin-inline-start:4px;font-size:11px}
+@media(max-width:850px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:42px}.heroArt{min-height:250px}.categories,.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:0 15px}.nav{height:66px}.logo{font-size:21px}.hero{gap:22px}.trust{grid-template-columns:1fr}.categories{gap:9px}.cat{padding:16px;min-height:115px}.products{grid-template-columns:1fr 1fr;gap:9px}.prodImg{height:125px;font-size:45px}.prodInfo{padding:11px}.prodInfo h3{font-size:13px}.toolbar{flex-wrap:wrap}.search{flex-basis:100%}.cta{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#">DARK <span>STORE</span></a>
+ <nav class="links"><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#categories" data-ar="الأقسام" data-en="Categories">الأقسام</a><a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a><a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a></nav>
+ <div class="actions"><button class="btn" id="lang">EN</button><button class="btn" id="adminOpen">الإدارة</button><button class="btn" id="cart">🛒 <span data-ar="السلة" data-en="Cart">السلة</span><span class="cartCount" id="count">0</span></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero" id="home">
+ <div><div class="eyebrow" data-ar="متجر الألعاب والتقنية" data-en="GAMING & TECH STORE">متجر الألعاب والتقنية</div>
+ <h1 data-ar="ارفع مستوى<br><b>تجربتك.</b>" data-en="LEVEL UP<br><b>YOUR GAME.</b>">ارفع مستوى<br><b>تجربتك.</b></h1>
+ <p class="lead" data-ar="اكتشف معدات الألعاب وملحقات الكمبيوتر المختارة بعناية. أداء أفضل، تجربة أمتع، وكل احتياجاتك التقنية بمكان واحد." data-en="Discover carefully selected gaming gear and PC accessories. Better performance, better play, all your tech essentials in one place.">اكتشف معدات الألعاب وملحقات الكمبيوتر المختارة بعناية. أداء أفضل، تجربة أمتع، وكل احتياجاتك التقنية بمكان واحد.</p>
+ <div class="heroBtns"><a class="btn red" href="#products" data-ar="تسوق المنتجات" data-en="Shop products">تسوق المنتجات</a><a class="btn" href="#categories" data-ar="اكتشف الأقسام" data-en="Explore categories">اكتشف الأقسام</a></div>
+ </div>
+ <div class="heroArt"><div class="device">🎧</div><div class="artTag">PRECISION • PERFORMANCE • PLAY</div></div>
+</section>
+<div class="trust">
+ <div><strong data-ar="🚚 توصيل لجميع العراق" data-en="🚚 Delivery across Iraq">🚚 توصيل لجميع العراق</strong><small data-ar="تفاصيل التوصيل عند إتمام الطلب" data-en="Delivery details at checkout">تفاصيل التوصيل عند إتمام الطلب</small></div>
+ <div><strong data-ar="🛡️ منتجات موثوقة" data-en="🛡️ Trusted products">🛡️ منتجات موثوقة</strong><small data-ar="تفاصيل الضمان حسب المنتج" data-en="Warranty varies by product">تفاصيل الضمان حسب المنتج</small></div>
+ <div><strong data-ar="💬 دعم ومساعدة" data-en="💬 Support & help">💬 دعم ومساعدة</strong><small data-ar="نساعدك تختار المناسب" data-en="We help you choose">نساعدك تختار المناسب</small></div>
+</div>
+<section id="categories"><div class="sectionHead"><div><h2 data-ar="تسوق حسب القسم" data-en="Shop by category">تسوق حسب القسم</h2><p data-ar="كل معداتك بمكان واحد" data-en="All your gear in one place">كل معداتك بمكان واحد</p></div></div>
+ <div class="categories">
+ <a class="cat" href="#products"><div class="emoji">🖱️</div><strong data-ar="ماوسات الألعاب" data-en="Gaming Mice">ماوسات الألعاب</strong><small>Gaming Mice</small></a>
+ <a class="cat" href="#products"><div class="emoji">⌨️</div><strong data-ar="كيبوردات" data-en="Keyboards">كيبوردات</strong><small>Mechanical & HE</small></a>
+ <a class="cat" href="#products"><div class="emoji">🎧</div><strong data-ar="سماعات" data-en="Headsets">سماعات</strong><small>Headsets & IEMs</small></a>
+ <a class="cat" href="#products"><div class="emoji">🖥️</div><strong data-ar="ملحقات PC" data-en="PC Accessories">ملحقات PC</strong><small>PC Accessories</small></a>
+ </div>
+</section>
+<section id="products"><div class="sectionHead"><div><h2 data-ar="منتجات مختارة" data-en="Featured products">منتجات مختارة</h2><p data-ar="منتجاتنا المتوفرة في المتجر" data-en="Products available in our store">منتجاتنا المتوفرة في المتجر</p></div></div>
+ <div class="toolbar"><input class="search" id="search" placeholder="ابحث عن منتج..." data-ar-placeholder="ابحث عن منتج..." data-en-placeholder="Search products..."><select id="sort"><option value="all" data-ar="كل المنتجات" data-en="All products">كل المنتجات</option><option value="mouse" data-ar="ماوسات" data-en="Mice">ماوسات</option><option value="keyboard" data-ar="كيبوردات" data-en="Keyboards">كيبوردات</option><option value="audio" data-ar="سماعات" data-en="Headsets">سماعات</option></select></div>
+ <div class="products" id="productGrid"><p class="lead">جاري تحميل المنتجات...</p></div>
+</section>
+<section id="contact"><div class="cta"><div><h2 data-ar="جاهز تطور معداتك؟" data-en="Ready to upgrade your setup?">جاهز تطور معداتك؟</h2><p data-ar="تابعنا أو تواصل ويانا للاستفسار عن المنتجات والتوفر." data-en="Follow us or contact us for product availability and questions.">تابعنا أو تواصل ويانا للاستفسار عن المنتجات والتوفر.</p></div><a class="btn red" href="mailto:hello@yourstore.com" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a></div></section>
+</main>
+<footer><div class="wrap foot"><div><b class="logo">DARK <span>STORE</span></b><p data-ar="متجر الألعاب والتقنية" data-en="Gaming & Technology Store">متجر الألعاب والتقنية</p></div><div>© 2026 DARK STORE. <span data-ar="جميع الحقوق محفوظة." data-en="All rights reserved.">جميع الحقوق محفوظة.</span></div><div data-ar="العراق • الدفع عند الاستلام (يُفعّل لاحقاً)" data-en="Iraq • Cash on delivery (to be configured)">العراق • الدفع عند الاستلام (يُفعّل لاحقاً)</div></div></footer>
+
+<div id="cartModal" class="modal"><div class="modalBox"><div class="modalHead"><h2>سلة المشتريات</h2><button class="btn" data-close="cartModal">إغلاق</button></div><div id="cartLines"></div><form id="checkoutForm"><h3>معلومات التوصيل</h3><input id="buyerName" required placeholder="الاسم الكامل"><input id="buyerPhone" required placeholder="رقم الهاتف"><input id="buyerAddress" required placeholder="المحافظة والعنوان"><textarea id="buyerNotes" placeholder="ملاحظات اختيارية"></textarea><button class="btn red" type="submit">إرسال الطلب</button><p class="muted">يمكنك الطلب بدون إنشاء حساب.</p></form></div></div>
+<div id="loginModal" class="modal"><div class="modalBox"><div class="modalHead"><h2>دخول الإدارة</h2><button class="btn" data-close="loginModal">إغلاق</button></div><form id="loginForm"><input id="adminPass" type="password" required placeholder="كلمة مرور الإدارة"><button class="btn red">دخول</button><p id="loginError" class="muted"></p></form></div></div>
+<section id="adminSection" class="wrap adminSection" hidden><h2>لوحة إدارة DARK STORE</h2><div class="adminTabs"><button class="btn red" id="showProducts">المنتجات</button><button class="btn" id="showOrders">الطلبات</button><button class="btn" id="logout">تسجيل خروج</button></div><div id="adminProductPane"><div class="adminForm"><h3>إضافة / تعديل منتج</h3><form id="productForm"><input id="editId" type="hidden"><input id="prodName" required placeholder="اسم المنتج"><input id="prodCategory" placeholder="القسم"><input id="prodPrice" type="number" min="0" step="0.01" placeholder="السعر بالدولار (اتركه فارغاً للسعر لاحقاً)"><input id="prodStock" type="number" min="0" value="0" placeholder="المخزون"><input id="prodImage" placeholder="رابط صورة المنتج"><textarea id="prodDesc" placeholder="وصف المنتج"></textarea><button class="btn red">حفظ المنتج</button></form></div><div id="adminProductList"></div></div><div id="adminOrderPane" hidden><div id="adminOrders"></div></div></section>
+<style>
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.modalBox{width:min(560px,100%);max-height:90vh;overflow:auto;background:#12141a;border:1px solid #444;border-radius:16px;padding:20px}.modalHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.modalBox input,.modalBox textarea,.adminForm input,.adminForm textarea{display:block;width:100%;margin:10px 0;padding:12px;border-radius:9px;border:1px solid #393d48;background:#090a0d;color:#fff}.modalBox textarea,.adminForm textarea{min-height:75px}.adminSection{padding-top:25px;padding-bottom:50px}.adminForm,.adminItem,.orderItem{background:#12141a;border:1px solid #292d37;border-radius:13px;padding:16px;margin:12px 0}.adminForm form{max-width:650px}.adminTabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.adminItem,.orderItem{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.adminItem small,.orderItem small{color:#aaa}.adminItem .btn,.orderItem .btn{margin:3px}.muted{color:#a4a8b3}
+</style>
+
+<script>
+let lang='ar',products=[],cartItems=[],admin=false;
+const $=id=>document.getElementById(id);
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'حدث خطأ');return d}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function price(p){if(p==null)return lang==='ar'?'السعر يحدد لاحقاً':'Price to be added';let usd=Number(p);return lang==='ar'?`${Math.round(usd*1670).toLocaleString('en-US')} د.ع`:`$${usd.toFixed(2)}`}
+async function loadProducts(){try{products=await api('/api/products');renderProducts()}catch(e){$('productGrid').innerHTML='<p class="lead">تعذر تحميل المنتجات. يرجى المحاولة لاحقاً.</p>'}}
+function renderProducts(){let q=$('search').value.toLowerCase(),type=$('sort').value;let list=products.filter(p=>(p.name+' '+(p.category||'')).toLowerCase().includes(q)&& (type==='all'||p.category_key===type));$('productGrid').innerHTML=list.length?list.map(p=>`<article class="product"><div class="prodImg">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display='none'">`:'🎮'}</div><div class="prodInfo"><span class="tag">${esc(p.category||'DARK STORE')}</span><h3>${esc(p.name)}</h3><p>${esc(p.description||'')}</p><div class="price">${price(p.price_usd)}</div><button class="add" onclick="addCart(${p.id})">${lang==='ar'?'أضف إلى السلة':'Add to cart'}</button></div></article>`).join(''):'<p class="lead">'+(lang==='ar'?'لا توجد منتجات حالياً.':'No products yet.')+'</p>';if(admin)renderAdminProducts()}
+window.addCart=id=>{let p=products.find(x=>x.id===id);if(!p)return;let found=cartItems.find(x=>x.id===id);if(found)found.qty++;else cartItems.push({id,qty:1});$('count').textContent=cartItems.reduce((a,x)=>a+x.qty,0)};
+function openCart(){$('cartLines').innerHTML=cartItems.map(x=>{let p=products.find(y=>y.id===x.id);return `<div class="adminItem"><span>${esc(p?.name)} × ${x.qty}<br><small>${price(p?.price_usd)}</small></span><button class="btn" onclick="removeCart(${x.id})">حذف</button></div>`}).join('')||'<p>السلة فارغة</p>';$('cartModal').classList.add('open')}
+window.removeCart=id=>{cartItems=cartItems.filter(x=>x.id!==id);$('count').textContent=cartItems.reduce((a,x)=>a+x.qty,0);openCart()};$('cart').onclick=openCart;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).classList.remove('open'));
+$('checkoutForm').onsubmit=async e=>{e.preventDefault();if(!cartItems.length)return alert('السلة فارغة');try{await api('/api/orders',{method:'POST',body:JSON.stringify({customer_name:$('buyerName').value,phone:$('buyerPhone').value,address:$('buyerAddress').value,notes:$('buyerNotes').value,items:cartItems})});alert('تم استلام طلبك، سنتواصل معك قريباً');cartItems=[];$('count').textContent='0';e.target.reset();$('cartModal').classList.remove('open')}catch(err){alert(err.message)}};
+$('adminOpen').onclick=()=>$('loginModal').classList.add('open');$('loginForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('adminPass').value})});admin=true;$('loginModal').classList.remove('open');$('adminSection').hidden=false;$('adminPass').value='';renderAdminProducts();$('adminSection').scrollIntoView({behavior:'smooth'})}catch(err){$('loginError').textContent=err.message}};
+$('logout').onclick=async()=>{await api('/api/admin/logout',{method:'POST'});admin=false;$('adminSection').hidden=true};
+$('productForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value;let body={name:$('prodName').value,category:$('prodCategory').value,price_usd:$('prodPrice').value===''?null:Number($('prodPrice').value),stock:Number($('prodStock').value||0),image_url:$('prodImage').value,description:$('prodDesc').value};try{await api('/api/admin/products'+(id?'/'+id:''),{method:id?'PUT':'POST',body:JSON.stringify(body)});e.target.reset();$('editId').value='';await loadProducts()}catch(err){alert(err.message)}};
+function renderAdminProducts(){$('adminProductList').innerHTML=products.map(p=>`<div class="adminItem"><span><b>${esc(p.name)}</b><br><small>${price(p.price_usd)} • المخزون: ${p.stock}</small></span><span><button class="btn" onclick="editProduct(${p.id})">تعديل</button><button class="btn red" onclick="deleteProduct(${p.id})">حذف</button></span></div>`).join('')||'<p>لا توجد منتجات.</p>'}
+window.editProduct=id=>{let p=products.find(x=>x.id===id);$('editId').value=p.id;$('prodName').value=p.name;$('prodCategory').value=p.category||'';$('prodPrice').value=p.price_usd??'';$('prodStock').value=p.stock||0;$('prodImage').value=p.image_url||'';$('prodDesc').value=p.description||'';window.scrollTo({top:$('adminSection').offsetTop,behavior:'smooth'})};
+window.deleteProduct=async id=>{if(confirm('تأكيد حذف المنتج؟')){try{await api('/api/admin/products/'+id,{method:'DELETE'});await loadProducts()}catch(e){alert(e.message)}}};
+$('showProducts').onclick=()=>{$('adminProductPane').hidden=false;$('adminOrderPane').hidden=true};$('showOrders').onclick=async()=>{$('adminProductPane').hidden=true;$('adminOrderPane').hidden=false;try{let orders=await api('/api/admin/orders');$('adminOrders').innerHTML=orders.map(o=>`<div class="orderItem"><div><b>طلب #${o.id} — ${esc(o.customer_name)}</b><br><small>${esc(o.phone)} | ${esc(o.address)}<br>${esc(o.items_text)}</small></div><select onchange="updateStatus(${o.id},this.value)"><option ${o.status==='جديد'?'selected':''}>جديد</option><option ${o.status==='قيد التجهيز'?'selected':''}>قيد التجهيز</option><option ${o.status==='تم الشحن'?'selected':''}>تم الشحن</option><option ${o.status==='مكتمل'?'selected':''}>مكتمل</option><option ${o.status==='ملغي'?'selected':''}>ملغي</option></select></div>`).join('')||'<p>لا توجد طلبات حالياً.</p>'}catch(e){$('adminOrders').textContent=e.message}};
+window.updateStatus=async(id,status)=>{try{await api('/api/admin/orders/'+id,{method:'PATCH',body:JSON.stringify({status})})}catch(e){alert(e.message)}};
+$('search').oninput=renderProducts;$('sort').onchange=renderProducts;
+$('lang').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').textContent=lang==='ar'?'EN':'AR';document.querySelectorAll('[data-ar][data-en]').forEach(e=>e.innerHTML=e.dataset[lang]);document.querySelectorAll('[data-ar-placeholder]').forEach(e=>e.placeholder=e.dataset[lang+'Placeholder']);renderProducts()};
+loadProducts();
+</script>
+</body></html>
