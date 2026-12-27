@@ -1,1 +1,0 @@
-import {json} from '../_lib/auth.js';export async function onRequestGet({env}){let {results=[]}=await env.DB.prepare('SELECT id,name,category,description,price_usd,stock,image_url FROM products WHERE active=1 ORDER BY id DESC').all();return json(results)}
